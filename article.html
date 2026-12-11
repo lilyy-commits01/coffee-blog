@@ -1,0 +1,47 @@
+<div class="reading-progress" aria-hidden="true" data-reading-progress><span></span></div>
+<article class="article-main">
+  <header class="article-header">
+    <p class="eyebrow"><a href="{{root}}blog/categories/{{categorySlug}}/">{{category}}</a> · {{date}}</p>
+    <h1>{{title}}</h1>
+    <p class="article-excerpt">{{excerpt}}</p>
+    <p class="article-meta">{{readingTime}} min read <span aria-hidden="true">·</span> By Nes And Beans Editorial</p>
+    <ul class="article-tags" aria-label="Article tags">{{tags}}</ul>
+    {{draftNote}}
+  </header>
+
+  <figure class="article-cover">
+    <img src="{{coverImage}}" alt="{{coverAlt}}" width="{{coverWidth}}" height="{{coverHeight}}" fetchpriority="high" />
+  </figure>
+
+  <div class="article-layout">
+    <div class="article-main-column">
+      {{toc}}
+      <div class="article-body">{{content}}</div>
+      <aside class="affiliate-note">
+        <strong>A note on recommendations:</strong> Editorial guidance is
+        separate from product links. Disclose any commission-earning links
+        before publishing, and replace example product links in starter drafts.
+      </aside>
+      <section class="author-box" aria-label="About the author">
+        <span class="author-box__mark" aria-hidden="true">N&amp;B</span>
+        <div>
+          <h2>Nes And Beans Editorial</h2>
+          <p>Friendly coffee notes for curious beginners and home brewers. We keep the advice practical, warm, and easy to follow.</p>
+        </div>
+      </section>
+      <div class="article-actions" role="group" aria-label="Share this article">
+        <button class="article-action" type="button" data-copy-link>Copy link</button>
+        <button class="article-action" type="button" data-share-article>Share</button>
+        <a class="article-action" href="https://www.pinterest.com/pin/create/button/" target="_blank" rel="noopener noreferrer" data-pinterest-link>Save to Pinterest</a>
+        <p class="article-action-status" aria-live="polite" data-share-status></p>
+      </div>
+    </div>
+  </div>
+
+  <nav class="article-neighbors" aria-label="More articles">{{neighbors}}</nav>
+  <section class="related-section" aria-labelledby="related-title">
+    <p class="eyebrow">Keep exploring</p>
+    <h2 id="related-title">A few more good reads</h2>
+    <div class="story-grid story-grid--related">{{related}}</div>
+  </section>
+</article>
