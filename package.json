@@ -6,8 +6,8 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "node build/build-site.js",
-    "dev": "node build/serve.js"
+    "build": "node build-site.js",
+    "dev": "node serve.js"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

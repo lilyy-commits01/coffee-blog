@@ -1108,36 +1108,6 @@ h2 em {
   margin-top: 0.25rem;
 }
 
-.external-guide {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  margin: 1.5rem 0 2rem;
-  padding: 1.5rem;
-  border: 1px solid var(--line);
-  background: var(--paper);
-}
-
-.external-guide .eyebrow {
-  margin-bottom: 0.4rem;
-}
-
-.external-guide h2 {
-  margin: 0 0 0.4rem;
-  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
-  line-height: 1.2;
-}
-
-.external-guide p:not(.eyebrow) {
-  margin-bottom: 0;
-  color: var(--muted);
-}
-
-.external-guide .text-link {
-  flex: 0 0 auto;
-}
-
 .empty-list {
   grid-column: 1 / -1;
   padding: 2rem;
@@ -1497,11 +1467,6 @@ h2 em {
   .listing-grid {
     grid-template-columns: 1fr;
     gap: 1.4rem;
-  }
-
-  .external-guide {
-    align-items: flex-start;
-    flex-direction: column;
   }
 
   .article-cover {

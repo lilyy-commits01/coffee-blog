@@ -4,11 +4,11 @@ import { fileURLToPath } from "node:url";
 import matter from "gray-matter";
 import { marked } from "marked";
 
-const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 const outputRoot = path.join(projectRoot, "dist");
-const postsRoot = path.join(projectRoot, "content", "posts");
-const pagesRoot = path.join(projectRoot, "content", "pages");
-const templatesRoot = path.join(projectRoot, "templates");
+const postsRoot = projectRoot;
+const pagesRoot = projectRoot;
+const templatesRoot = projectRoot;
 const defaultSiteUrl = "https://nesandbeans.example";
 const configuredSiteUrl = String(process.env.SITE_URL || "").trim();
 const parsedSiteUrl = new URL(configuredSiteUrl || defaultSiteUrl);
@@ -21,7 +21,6 @@ if (!["http:", "https:"].includes(parsedSiteUrl.protocol)
   throw new Error('SITE_URL must be an http(s) origin, such as "https://nesandbeans.com".');
 }
 const siteOrigin = parsedSiteUrl.origin;
-const espressoGuideUrl = "https://precious-scone-f9361e.netlify.app/";
 const configuredBasePath = String(process.env.SITE_BASE_PATH || "").replace(/^\/+|\/+$/g, "");
 if (configuredBasePath && configuredBasePath.split("/").some((part) => (
   part === "." || part === ".." || !/^[a-zA-Z0-9._~-]+$/.test(part)
@@ -254,40 +253,42 @@ function readMarkdownFiles(directory) {
 }
 
 function preparePosts() {
-  const posts = readMarkdownFiles(postsRoot).map((post) => {
-    const slug = String(post.data.slug || path.basename(post.filename, ".md"));
-    const category = categoryByName.get(post.data.category);
-    if (!category) {
-      throw new Error(`Unknown category "${post.data.category}" in ${post.filename}`);
-    }
-
-    const requiredFields = ["title", "date", "excerpt", "cover_image", "cover_alt", "reading_time"];
-    for (const field of requiredFields) {
-      if (!post.data[field]) {
-        throw new Error(`Missing "${field}" in ${post.filename}`);
+  const posts = readMarkdownFiles(postsRoot)
+    .filter((post) => post.data.category)
+    .map((post) => {
+      const slug = String(post.data.slug || path.basename(post.filename, ".md"));
+      const category = categoryByName.get(post.data.category);
+      if (!category) {
+        throw new Error(`Unknown category "${post.data.category}" in ${post.filename}`);
       }
-    }
-    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
-      throw new Error(`Invalid article slug "${slug}" in ${post.filename}`);
-    }
 
-    post.slug = slug;
-    post.category = category;
-    post.date = formatDate(post.data.date);
-    post.title = String(post.data.title);
-    post.excerpt = String(post.data.excerpt);
-    post.tags = Array.isArray(post.data.tags) ? post.data.tags.map(String) : [];
-    post.readingTime = Number(post.data.reading_time);
-    if (!Number.isInteger(post.readingTime) || post.readingTime < 1) {
-      throw new Error(`"reading_time" must be a positive whole number in ${post.filename}`);
-    }
-    post.coverImage = String(post.data.cover_image);
-    post.coverAlt = String(post.data.cover_alt);
-    post.coverWidth = Number(post.data.cover_width) || 1200;
-    post.coverHeight = Number(post.data.cover_height) || 1800;
-    post.html = renderMarkdown(post.content);
-    return post;
-  });
+      const requiredFields = ["title", "date", "excerpt", "cover_image", "cover_alt", "reading_time"];
+      for (const field of requiredFields) {
+        if (!post.data[field]) {
+          throw new Error(`Missing "${field}" in ${post.filename}`);
+        }
+      }
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+        throw new Error(`Invalid article slug "${slug}" in ${post.filename}`);
+      }
+
+      post.slug = slug;
+      post.category = category;
+      post.date = formatDate(post.data.date);
+      post.title = String(post.data.title);
+      post.excerpt = String(post.data.excerpt);
+      post.tags = Array.isArray(post.data.tags) ? post.data.tags.map(String) : [];
+      post.readingTime = Number(post.data.reading_time);
+      if (!Number.isInteger(post.readingTime) || post.readingTime < 1) {
+        throw new Error(`"reading_time" must be a positive whole number in ${post.filename}`);
+      }
+      post.coverImage = String(post.data.cover_image);
+      post.coverAlt = String(post.data.cover_alt);
+      post.coverWidth = Number(post.data.cover_width) || 1200;
+      post.coverHeight = Number(post.data.cover_height) || 1800;
+      post.html = renderMarkdown(post.content);
+      return post;
+    });
 
   return posts.sort((a, b) => b.date.iso.localeCompare(a.date.iso));
 }
@@ -466,14 +467,6 @@ function renderListing({ title, description, eyebrow, heading, intro, posts, roo
     eyebrow: escapeHtml(eyebrow),
     heading: escapeHtml(heading),
     intro: escapeHtml(intro),
-    featuredGuide: categorySlug ? "" : `<aside class="external-guide" aria-labelledby="external-guide-title">
-      <div>
-        <p class="eyebrow">A featured guide · Machines &amp; brewing</p>
-        <h2 id="external-guide-title">Best espresso machines for beginners in 2026</h2>
-        <p>Compare beginner-friendly picks, from budget machines to easy one-touch options.</p>
-      </div>
-      <a class="text-link" href="${espressoGuideUrl}" target="_blank" rel="noopener noreferrer" aria-label="Read the espresso machine guide (opens in a new tab)">Read the guide <span aria-hidden="true">↗</span></a>
-    </aside>`,
     topics: topics ? renderTopicLinks(root) : "",
     filters: renderSearchFilters(posts, !categorySlug),
     categorySlug: categorySlug || "",
@@ -598,7 +591,7 @@ function buildHomeAndStaticAssets() {
   }));
   fs.copyFileSync(path.join(projectRoot, "styles.css"), path.join(outputRoot, "styles.css"));
   fs.mkdirSync(path.join(outputRoot, "js"), { recursive: true });
-  fs.copyFileSync(path.join(projectRoot, "js", "site.js"), path.join(outputRoot, "js", "site.js"));
+  fs.copyFileSync(path.join(projectRoot, "site.js"), path.join(outputRoot, "js", "site.js"));
   const imagesRoot = path.join(projectRoot, "assets", "images");
   if (fs.existsSync(imagesRoot)) {
     fs.cpSync(imagesRoot, path.join(outputRoot, "assets", "images"), { recursive: true });
@@ -660,9 +653,9 @@ ${items}
 
 const posts = preparePosts();
 if (posts.length === 0) {
-  throw new Error("No Markdown articles found in content/posts.");
+  throw new Error("No Markdown articles with a category were found in the repository root.");
 }
-const contentPages = readMarkdownFiles(pagesRoot);
+const contentPages = readMarkdownFiles(pagesRoot).filter((page) => !page.data.category);
 buildHomeAndStaticAssets();
 buildBlogPages(posts);
 buildContentPages(contentPages);

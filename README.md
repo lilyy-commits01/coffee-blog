@@ -14,23 +14,16 @@ the published site does not need a server-side application.
 ├── package.json                  # Build and preview commands
 ├── package-lock.json             # Exact npm dependency versions
 ├── netlify.toml                  # Optional Netlify build configuration
-├── build/
-│   ├── build-site.js             # Generates the pages in dist/
-│   └── serve.js                  # Local preview server
-├── js/
-│   └── site.js                   # Search, theme, sharing, and navigation
-├── content/
-│   ├── posts/                    # One Markdown file per coffee article
-│   └── pages/                    # About, Contact, legal, and 404 copy
-├── templates/
-│   ├── site-shell.html           # Shared site header, footer, and metadata
-│   ├── article.html              # Shared article page
-│   ├── listing.html              # Blog and category listings
-│   └── content-page.html         # About, Contact, and legal pages
-├── .github/
-│   └── workflows/
-│       └── deploy.yml            # Builds and deploys to GitHub Pages
-├── dist/                         # Generated website; do not edit by hand
+├── build-site.js                 # Generates the pages in dist/
+├── serve.js                      # Local preview server
+├── site.js                       # Search, theme, sharing, and navigation
+├── article.html                  # Shared article page template
+├── listing.html                  # Blog and category listing template
+├── site-shell.html               # Shared site header, footer, and metadata
+├── content-page.html             # About, Contact, legal, and 404 template
+├── *.md                          # Article posts and static page content
+├── deploy.yml                    # GitHub Pages deployment workflow
+└── dist/                         # Generated website; do not edit by hand
 │   ├── blog/
 │   │   ├── index.html
 │   │   ├── articles/<slug>/      # Clean article URLs
@@ -46,15 +39,10 @@ the published site does not need a server-side application.
 │   ├── index.html
 │   ├── js/site.js
 │   └── styles.css
-├── coffee/                       # Earlier article drafts, left untouched
-└── blog/                         # Unrelated earlier content, left untouched
 ```
 
-The eight files in `content/posts/` include the imported coffee articles and
-three clearly marked starter drafts. The earlier HTML articles in
-`coffee/articles/` have been preserved and are not overwritten. Review the
-imported articles and replace the starter drafts with your final copy before
-launch.
+Markdown files with a `category` in their front matter are journal articles.
+The other Markdown files provide the About, Contact, legal, and 404 pages.
 
 ## Run the site locally
 
@@ -100,7 +88,7 @@ live site.
 
 ## Add an article
 
-1. Copy an existing Markdown file in `content/posts/` and give the copy a
+1. Copy an existing article Markdown file in the repository root and give it a
    unique filename and `slug`.
 2. Update the front matter at the top. Required fields are `title`, `slug`,
    `date`, `category`, `tags`, `cover_image`, `cover_alt`, `excerpt`, and
@@ -117,7 +105,7 @@ be an HTTPS image URL or a path to a local image under `assets/images/`.
 Use a vertical 2:3 cover for Pinterest previews, write useful alt text, and
 confirm you have permission to publish each image.
 
-For the contact page, replace `YOUR_FORM_ID` in `content/pages/contact.md`
+For the contact page, replace `YOUR_FORM_ID` in `contact.md`
 with your Formspree form ID before publishing. Until then, the form is a
 non-working placeholder. The privacy, affiliate, terms, and cookie pages are
 starter copy; review and adapt them for your business, services, and
@@ -190,7 +178,7 @@ Netlify can use the same source repository instead: set the build command to
   noopener"` on any active affiliate link.
 - Review the privacy, affiliate disclosure, terms, and cookie pages for the
   applicable jurisdiction and connected services.
-- Replace `YOUR_FORM_ID` in `content/pages/contact.md`, or connect a Netlify
+- Replace `YOUR_FORM_ID` in `contact.md`, or connect a Netlify
   Forms submission handler.
 - Connect the newsletter placeholder to Mailchimp, Buttondown, ConvertKit, or
   another email provider before promising sign-ups.

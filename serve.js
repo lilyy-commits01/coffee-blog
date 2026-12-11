@@ -3,7 +3,7 @@ import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const outputRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "dist");
+const outputRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), "dist");
 if (!fs.existsSync(outputRoot)) {
   console.error("The generated site was not found. Run `npm run build` first.");
   process.exit(1);
