@@ -189,4 +189,5 @@ Netlify can use the same source repository instead: set the build command to
   theme toggle, links, and forms work by keyboard and with a pointer.
 - Run Lighthouse in Chrome on the homepage and an article page. Improve image
   size/WebP format and remove unused CSS or JavaScript if needed.
-  web final URL by netfly https://gleeful-marzipan-c639e9.netlify.app
+  web final URL by netfly 
+precious-scone-f9361e.netlify.app
