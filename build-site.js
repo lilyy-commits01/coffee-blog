@@ -21,6 +21,7 @@ if (!["http:", "https:"].includes(parsedSiteUrl.protocol)
   throw new Error('SITE_URL must be an http(s) origin, such as "https://nesandbeans.com".');
 }
 const siteOrigin = parsedSiteUrl.origin;
+const espressoGuideUrl = "https://precious-scone-f9361e.netlify.app/";
 const configuredBasePath = String(process.env.SITE_BASE_PATH || "").replace(/^\/+|\/+$/g, "");
 if (configuredBasePath && configuredBasePath.split("/").some((part) => (
   part === "." || part === ".." || !/^[a-zA-Z0-9._~-]+$/.test(part)
@@ -465,6 +466,14 @@ function renderListing({ title, description, eyebrow, heading, intro, posts, roo
     eyebrow: escapeHtml(eyebrow),
     heading: escapeHtml(heading),
     intro: escapeHtml(intro),
+    featuredGuide: categorySlug ? "" : `<aside class="external-guide" aria-labelledby="external-guide-title">
+      <div>
+        <p class="eyebrow">A featured guide · Machines &amp; brewing</p>
+        <h2 id="external-guide-title">Best espresso machines for beginners in 2026</h2>
+        <p>Compare beginner-friendly picks, from budget machines to easy one-touch options.</p>
+      </div>
+      <a class="text-link" href="${espressoGuideUrl}" target="_blank" rel="noopener noreferrer" aria-label="Read the espresso machine guide (opens in a new tab)">Read the guide <span aria-hidden="true">↗</span></a>
+    </aside>`,
     topics: topics ? renderTopicLinks(root) : "",
     filters: renderSearchFilters(posts, !categorySlug),
     categorySlug: categorySlug || "",
