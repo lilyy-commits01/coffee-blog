@@ -190,4 +190,5 @@ Netlify can use the same source repository instead: set the build command to
 - Run Lighthouse in Chrome on the homepage and an article page. Improve image
   size/WebP format and remove unused CSS or JavaScript if needed.
   
-precious-scone-f9361e.netlify.app
+https://precious-scone-f9361e.netlify.app
+
