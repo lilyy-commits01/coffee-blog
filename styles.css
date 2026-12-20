@@ -1269,6 +1269,69 @@ h2 em {
   text-underline-offset: 3px;
 }
 
+.article-body .table-wrap {
+  overflow-x: auto;
+  margin: 1.75rem 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.article-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 13px/1.6 var(--sans);
+}
+
+.article-body th,
+.article-body td {
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.article-body th {
+  background: var(--surface-tint);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.article-body tr:last-child td {
+  border-bottom: 0;
+}
+
+.article-body td[style*="right"],
+.article-body th[style*="right"] {
+  white-space: nowrap;
+}
+
+.article-body .cta {
+  margin: 2rem 0;
+  padding: 1.2rem 1.4rem;
+  border-left: 4px solid var(--caramel);
+  border-radius: 0 12px 12px 0;
+  background: var(--surface-tint);
+}
+
+.article-body .cta strong {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: var(--sage);
+  font: 700 11px/1.2 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.article-body .cta p {
+  margin-bottom: 0;
+}
+
+.article-body .note {
+  color: var(--muted);
+  font: 13px/1.6 var(--sans);
+}
+
 .affiliate-note {
   margin: 2rem 0;
   padding: 1rem 1.2rem;
