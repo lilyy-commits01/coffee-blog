@@ -64,6 +64,26 @@ const categories = [
     name: "Coffee industry",
     slug: "coffee-industry",
     description: "Stories about cafés, coffee culture, and the people and ideas shaping the industry."
+  },
+  {
+    name: "Coffee business & operations",
+    slug: "coffee-business",
+    description: "Practical guides to café pricing, margins, waste, and the decisions that keep coffee businesses healthy."
+  },
+  {
+    name: "Coffee technology & automation",
+    slug: "coffee-technology",
+    description: "A grounded look at automation and AI tools that can improve coffee quality, service, and operations."
+  },
+  {
+    name: "Coffee products & market trends",
+    slug: "coffee-trends",
+    description: "Explore changing coffee tastes, new product formats, and the market forces behind them."
+  },
+  {
+    name: "Coffee subscriptions & customer retention",
+    slug: "coffee-subscriptions",
+    description: "Ideas for building better coffee subscriptions and keeping customers coming back."
   }
 ];
 

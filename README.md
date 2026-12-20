@@ -34,7 +34,7 @@ the published site does not need a server-side application.
 │   ├── blog/
 │   │   ├── index.html
 │   │   ├── articles/<slug>/      # Clean article URLs
-│   │   └── categories/<slug>/    # Six coffee topic pages
+│   │   └── categories/<slug>/    # Coffee topic pages
 │   ├── about/ contact/           # Supporting pages
 │   ├── privacy-policy/ affiliate-disclosure/
 │   ├── terms/ cookie-notice/
@@ -50,10 +50,10 @@ the published site does not need a server-side application.
 └── blog/                         # Unrelated earlier content, left untouched
 ```
 
-The eight files in `content/posts/` include the imported coffee articles and
-three clearly marked starter drafts. The earlier HTML articles in
-`coffee/articles/` have been preserved and are not overwritten. Review the
-imported articles and replace the starter drafts with your final copy before
+The original articles and three clearly marked starter drafts live in
+`content/posts/`. Eight additional business-focused articles are also stored
+there as individual posts. The earlier HTML articles in `coffee/articles/`
+have been preserved and are not overwritten. Review the starter drafts before
 launch.
 
 ## Run the site locally
@@ -104,8 +104,8 @@ live site.
    unique filename and `slug`.
 2. Update the front matter at the top. Required fields are `title`, `slug`,
    `date`, `category`, `tags`, `cover_image`, `cover_alt`, `excerpt`, and
-   `reading_time`. Use one of the six exact category names shown in the
-   examples.
+   `reading_time`. Use one of the exact category names defined in
+   `build/build-site.js`.
 3. Replace the sample article below the second `---` with your own Markdown.
    Use `##` for article section headings; the builder uses them for the
    automatic table of contents.
